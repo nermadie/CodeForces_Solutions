@@ -1,30 +1,20 @@
-# B1. Yukari Yakumo and the Boundary Stones (Easy Version)
-def solve(x, y, m, s):
-    cur_max = x + y
-    for i in range(m):
-        if s[i] == "-":
-            if y > 1:
-                y -= 1
-                x += 1
-            elif x > 0:
-                x -= 1
-            elif y == 1:
-                x += 1
-                y -= 1
-            else:
-                return cur_max
-        elif s[i] == "+":
-            if y > 0:
-                y += 1
-            elif x > 0:
-                x -= 1
-                y += 1
-        cur_max = max(cur_max, x + y)
-    return cur_max
-
+def solve(n, k, p, a):
+    a.sort()
+    result = 0
+    for i in range(n // k):
+        cur_sum = sum(a[i * k : i * k + k])
+        if cur_sum < p:
+            result += p
+        else:
+            result += cur_sum
+    for i in range((n // k) * k, n):
+        result += a[i]
+    return result
 
 t = int(input())
+
 for _ in range(t):
-    x, y, m = map(int, input().split())
-    s = input()
-    print(solve(x, y, m, s))
+    n, k, p = map(int, input().split())
+    a = list(map(int, input().split()))
+
+    print(solve(n, k, p, a))
